@@ -7,6 +7,7 @@ import pl.gov.crd.wzor.fa3.TKodFormularza;
 import pl.gov.crd.wzor.fa3.TNaglowek;
 
 import javax.xml.XMLConstants;
+import java.util.Collections;
 import java.util.Set;
 
 /**
@@ -20,7 +21,7 @@ public class FakturaSerializer extends BaseXMLSerializer<Faktura> {
                 "pl.gov.crd.wzor.fa3",
                 "Schemat_FA_VAT(3)_v1-0E.xsd",
                 "http://crd.gov.pl/wzor/2025/06/25/13775/ http://crd.gov.pl/wzor/2025/06/25/13775/schemat.xsd",
-                Set.of(new XMLValidator.SchemaFactoryFeature(XMLConstants.FEATURE_SECURE_PROCESSING,false)));
+                Collections.singleton(new XMLValidator.SchemaFactoryFeature(XMLConstants.FEATURE_SECURE_PROCESSING,false)));
     }
 
     public Faktura create() {

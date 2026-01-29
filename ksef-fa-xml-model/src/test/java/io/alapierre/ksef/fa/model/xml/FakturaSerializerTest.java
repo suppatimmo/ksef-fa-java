@@ -12,6 +12,7 @@ import javax.xml.XMLConstants;
 import javax.xml.transform.stream.StreamSource;
 import java.io.File;
 import java.io.FileReader;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.Set;
 
@@ -58,7 +59,7 @@ class FakturaSerializerTest {
     void validate() throws Exception {
 
         val errors = new LinkedList<SAXParseException>();
-        val features = Set.of(new XMLValidator.SchemaFactoryFeature(XMLConstants.FEATURE_SECURE_PROCESSING, false));
+        val features = Collections.singleton(new XMLValidator.SchemaFactoryFeature(XMLConstants.FEATURE_SECURE_PROCESSING, false));
 
         val schema = new StreamSource(new FileReader("src/test/resources/Schemat_FA_VAT(3)_v1-0E.xsd"));
         val result = XMLValidator.validate(new FileReader("src/test/resources/fa.xml"), schema, errors, features);
