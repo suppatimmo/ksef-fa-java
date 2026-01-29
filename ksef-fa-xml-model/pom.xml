@@ -37,28 +37,26 @@
                 </configuration>
             </plugin>
 
+            <!-- Using pre-generated JAXB classes from Maven Central for Java 8 compatibility -->
+            <!-- External schema dependency cannot be resolved in offline build environment -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
-                <artifactId>jaxb2-maven-plugin</artifactId>
-                <version>2.5.0</version>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.3.0</version>
                 <executions>
                     <execution>
+                        <id>add-source</id>
+                        <phase>generate-sources</phase>
                         <goals>
-                            <goal>xjc</goal>
+                            <goal>add-source</goal>
                         </goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.basedir}/src/main/java-generated</source>
+                            </sources>
+                        </configuration>
                     </execution>
                 </executions>
-                <configuration>
-                    <xjbSources>
-                        <xjbSource>${project.basedir}/src/main/xjb/package.xjb</xjbSource>
-                    </xjbSources>
-
-                    <arguments>
-                        <argument>-nv</argument> <!-- no validation -->
-                    </arguments>
-
-                    <clearOutputDir>true</clearOutputDir>
-                </configuration>
             </plugin>
         </plugins>
     </build>

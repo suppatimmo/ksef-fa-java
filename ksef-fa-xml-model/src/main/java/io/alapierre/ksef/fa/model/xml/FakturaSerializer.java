@@ -20,8 +20,7 @@ public class FakturaSerializer extends BaseXMLSerializer<Faktura> {
         super(
                 "pl.gov.crd.wzor.fa3",
                 "Schemat_FA_VAT(3)_v1-0E.xsd",
-                "http://crd.gov.pl/wzor/2025/06/25/13775/ http://crd.gov.pl/wzor/2025/06/25/13775/schemat.xsd",
-                Collections.singleton(new XMLValidator.SchemaFactoryFeature(XMLConstants.FEATURE_SECURE_PROCESSING,false)));
+                "http://crd.gov.pl/wzor/2025/06/25/13775/ http://crd.gov.pl/wzor/2025/06/25/13775/schemat.xsd");
     }
 
     public Faktura create() {

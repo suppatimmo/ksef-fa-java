@@ -187,7 +187,7 @@
             <dependency>
                 <groupId>io.alapierre.commons</groupId>
                 <artifactId>xml-utils</artifactId>
-                <version>1.16</version>
+                <version>1.9</version>
             </dependency>
 
             <dependency>

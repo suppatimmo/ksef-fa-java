@@ -47,7 +47,7 @@ class FakturaSerializerTest {
         podmiot1.setAdres(address);
         invoice.setPodmiot1(podmiot1);
 
-        val str = fakturaSerializer.toString(invoice, false);
+        String str = fakturaSerializer.toString(invoice, false);
 
         System.out.println(str);
 
@@ -58,11 +58,11 @@ class FakturaSerializerTest {
     @Test
     void validate() throws Exception {
 
-        val errors = new LinkedList<SAXParseException>();
-        val features = Collections.singleton(new XMLValidator.SchemaFactoryFeature(XMLConstants.FEATURE_SECURE_PROCESSING, false));
+        LinkedList<SAXParseException> errors = new LinkedList<SAXParseException>();
+        
 
-        val schema = new StreamSource(new FileReader("src/test/resources/Schemat_FA_VAT(3)_v1-0E.xsd"));
-        val result = XMLValidator.validate(new FileReader("src/test/resources/fa.xml"), schema, errors, features);
+        StreamSource schema = new StreamSource(new FileReader("src/test/resources/Schemat_FA_VAT(3)_v1-0E.xsd"));
+        boolean result = XMLValidator.validate(new FileReader("src/test/resources/fa.xml"), schema, errors);
 
         Assertions.assertTrue(result);
     }
